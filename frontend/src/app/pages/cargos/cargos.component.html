@@ -1,0 +1,78 @@
+<div class="page-head fade-up">
+  <div>
+    <h1>Cargos y salarios</h1>
+    <p>Consulta los cargos de la organización, sus rangos salariales y el promedio pagado.</p>
+  </div>
+  <button class="btn btn-primary" (click)="nuevo()"><app-icon name="plus" [size]="17"/> Nuevo cargo</button>
+</div>
+
+<div class="filter fade-up">
+  <app-icon name="search" [size]="17"/>
+  <input class="input" placeholder="Filtrar por cargo o área..." [value]="filtro()" (input)="filtro.set($any($event.target).value)">
+</div>
+
+<div class="grid">
+  @for (c of filtrados(); track c.id; let i = $index) {
+    <article class="card cargo fade-up" [class.row-leave]="leavingId() === c.id" [style.animation-delay.ms]="i * 60">
+      <header>
+        <div class="ic"><app-icon name="briefcase" [size]="19"/></div>
+        <div class="t">
+          <h3>{{ c.nombre }}</h3>
+          <span class="chip">{{ c.area || 'General' }}</span>
+        </div>
+        <div class="acts">
+          <button class="icon-btn" title="Editar" (click)="editar(c)"><app-icon name="edit" [size]="16"/></button>
+          <button class="icon-btn danger" title="Eliminar" (click)="eliminar(c)"><app-icon name="trash" [size]="16"/></button>
+        </div>
+      </header>
+      <p class="desc">{{ c.descripcion || 'Sin descripción' }}</p>
+
+      <div class="range">
+        <div class="track">
+          <span class="fill" [style.left.%]="left(c.salarioMinimo)" [style.width.%]="left(c.salarioMaximo) - left(c.salarioMinimo)"></span>
+          @if (c.salarioPromedio) { <span class="avg" [style.left.%]="left(c.salarioPromedio)" title="Promedio"></span> }
+        </div>
+        <div class="vals">
+          <div><small>Mínimo</small><b>{{ c.salarioMinimo | currency:'PEN':'S/':'1.0-0' }}</b></div>
+          <div><small>Promedio</small><b class="pri">{{ c.salarioPromedio ? (c.salarioPromedio | currency:'PEN':'S/':'1.0-0') : '—' }}</b></div>
+          <div class="r"><small>Máximo</small><b>{{ c.salarioMaximo | currency:'PEN':'S/':'1.0-0' }}</b></div>
+        </div>
+      </div>
+      <footer><app-icon name="users" [size]="15"/> {{ c.totalEmpleados ?? 0 }} empleado(s) con este cargo</footer>
+    </article>
+  } @empty {
+    <div class="card empty"><app-icon name="briefcase" [size]="40"/><p>No hay cargos que coincidan.</p></div>
+  }
+</div>
+
+@if (formOpen()) {
+  <div class="modal-backdrop" (click)="formOpen.set(false)">
+    <form class="modal small" [formGroup]="form" (ngSubmit)="guardar()" (click)="$event.stopPropagation()" novalidate>
+      <div class="modal-head">
+        <div><h3>{{ editing() ? 'Editar cargo' : 'Nuevo cargo' }}</h3><p>Define el nombre y el rango salarial.</p></div>
+        <button type="button" class="icon-btn" (click)="formOpen.set(false)"><app-icon name="x"/></button>
+      </div>
+      <div class="modal-body grid-2">
+        <div class="field span-2">
+          <label>Nombre del cargo <span class="req">*</span></label>
+          <input class="input" formControlName="nombre" [class.invalid]="invalid('nombre')">
+          @if (invalid('nombre')) { <span class="err">El nombre es obligatorio</span> }
+        </div>
+        <div class="field span-2"><label>Área</label><input class="input" formControlName="area"></div>
+        <div class="field span-2"><label>Descripción</label><textarea class="input" rows="2" formControlName="descripcion"></textarea></div>
+        <div class="field">
+          <label>Salario mínimo (S/) <span class="req">*</span></label>
+          <input class="input mono" type="number" formControlName="salarioMinimo" [class.invalid]="invalid('salarioMinimo')">
+        </div>
+        <div class="field">
+          <label>Salario máximo (S/) <span class="req">*</span></label>
+          <input class="input mono" type="number" formControlName="salarioMaximo" [class.invalid]="invalid('salarioMaximo')">
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" (click)="formOpen.set(false)">Cancelar</button>
+        <button class="btn btn-primary" type="submit"><app-icon name="check" [size]="17"/> Guardar</button>
+      </div>
+    </form>
+  </div>
+}

@@ -1,0 +1,26 @@
+.filter { position: relative; max-width: 420px; margin-bottom: 18px; }
+.filter app-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #94a3b8; }
+.filter .input { padding-left: 38px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.cargo { padding: 20px; display: flex; flex-direction: column; gap: 14px; transition: transform .2s, box-shadow .2s; }
+.cargo:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -16px rgba(15,23,42,.28); }
+header { display: flex; align-items: flex-start; gap: 12px; }
+.ic { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: var(--primary-50); color: var(--primary); flex-shrink: 0; }
+.t { flex: 1; min-width: 0; }
+.t h3 { margin: 0 0 5px; font-size: 15.5px; }
+.acts { display: flex; gap: 2px; opacity: .6; transition: opacity .15s; }
+.cargo:hover .acts { opacity: 1; }
+.desc { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; min-height: 38px; }
+.track { position: relative; height: 8px; border-radius: 99px; background: #f1f5f9; margin-bottom: 12px; }
+.fill { position: absolute; top: 0; bottom: 0; border-radius: 99px; background: linear-gradient(90deg,#818cf8,#38bdf8); animation: fill .9s .3s ease both; transform-origin: left; }
+.avg { position: absolute; top: -4px; width: 4px; height: 16px; margin-left: -2px; border-radius: 2px; background: var(--text); box-shadow: 0 0 0 2px #fff; }
+.vals { display: grid; grid-template-columns: repeat(3, 1fr); }
+.vals small { display: block; font-size: 11.5px; color: var(--muted); }
+.vals b { font-size: 14px; }
+.vals .pri { color: var(--primary); }
+.vals > div:nth-child(2) { text-align: center; }
+.r { text-align: right; }
+footer { display: flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid #f1f5f9; color: var(--muted); font-size: 12.5px; }
+.modal.small { width: 520px; }
+.empty { grid-column: 1 / -1; }
+@keyframes fill { from { transform: scaleX(0); } }

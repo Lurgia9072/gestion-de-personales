@@ -1,0 +1,40 @@
+digraph ER {
+  rankdir=LR; graph [fontname="Helvetica", pad=0.3, nodesep=0.6, ranksep=1.2];
+  node [shape=plaintext, fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10, color="#475569", arrowhead=crow, arrowtail=tee, dir=both];
+  usuario [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" color="#94a3b8">
+   <tr><td bgcolor="#4f46e5" colspan="2"><font color="white"><b>usuario</b></font></td></tr>
+   <tr><td align="left"><b>PK</b> id_usuario</td><td align="left">BIGINT</td></tr>
+   <tr><td align="left"><b>UQ</b> correo</td><td align="left">VARCHAR(120)</td></tr>
+   <tr><td align="left">password (BCrypt)</td><td align="left">VARCHAR(100)</td></tr>
+   <tr><td align="left">nombre</td><td align="left">VARCHAR(100)</td></tr>
+   <tr><td align="left">rol</td><td align="left">VARCHAR(20)</td></tr>
+   <tr><td align="left">activo</td><td align="left">BIT</td></tr>
+   <tr><td align="left">ultimo_acceso</td><td align="left">DATETIME</td></tr></table>>];
+  cargo [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" color="#94a3b8">
+   <tr><td bgcolor="#0ea5e9" colspan="2"><font color="white"><b>cargo</b></font></td></tr>
+   <tr><td align="left" port="pk"><b>PK</b> id_cargo</td><td align="left">BIGINT</td></tr>
+   <tr><td align="left"><b>UQ</b> nombre</td><td align="left">VARCHAR(80)</td></tr>
+   <tr><td align="left">area</td><td align="left">VARCHAR(80)</td></tr>
+   <tr><td align="left">descripcion</td><td align="left">VARCHAR(250)</td></tr>
+   <tr><td align="left">salario_minimo</td><td align="left">DECIMAL(10,2)</td></tr>
+   <tr><td align="left">salario_maximo</td><td align="left">DECIMAL(10,2)</td></tr></table>>];
+  empleado [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" color="#94a3b8">
+   <tr><td bgcolor="#16a34a" colspan="2"><font color="white"><b>empleado</b></font></td></tr>
+   <tr><td align="left"><b>PK</b> id_empleado</td><td align="left">BIGINT</td></tr>
+   <tr><td align="left">tipo_documento</td><td align="left">VARCHAR(10)</td></tr>
+   <tr><td align="left"><b>UQ</b> numero_documento</td><td align="left">VARCHAR(15)</td></tr>
+   <tr><td align="left">nombres</td><td align="left">VARCHAR(80)</td></tr>
+   <tr><td align="left">apellidos</td><td align="left">VARCHAR(80)</td></tr>
+   <tr><td align="left">correo</td><td align="left">VARCHAR(120)</td></tr>
+   <tr><td align="left">telefono</td><td align="left">VARCHAR(15)</td></tr>
+   <tr><td align="left">direccion</td><td align="left">VARCHAR(200)</td></tr>
+   <tr><td align="left">fecha_nacimiento</td><td align="left">DATE</td></tr>
+   <tr><td align="left">fecha_ingreso</td><td align="left">DATE</td></tr>
+   <tr><td align="left">salario</td><td align="left">DECIMAL(10,2)</td></tr>
+   <tr><td align="left">estado</td><td align="left">VARCHAR(10)</td></tr>
+   <tr><td align="left" port="fk"><b>FK</b> id_cargo</td><td align="left">BIGINT</td></tr>
+   <tr><td align="left">fecha_registro</td><td align="left">DATETIME</td></tr>
+   <tr><td align="left">fecha_actualizacion</td><td align="left">DATETIME</td></tr></table>>];
+  cargo:pk -> empleado:fk [label=" 1 : N "];
+}

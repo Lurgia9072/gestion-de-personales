@@ -1,0 +1,14 @@
+digraph UC {
+  rankdir=LR; graph [fontname="Helvetica", pad=0.3, nodesep=0.25, ranksep=1.0];
+  node [fontname="Helvetica", fontsize=11];
+  edge [color="#64748b", arrowhead=none];
+  admin [label="Administrador\nde RR.HH.", shape=none, image="", fontsize=12];
+  subgraph cluster_s { label="Sistema Gestión de Personales"; style="rounded"; color="#818cf8"; fontcolor="#4338ca";
+    node [shape=ellipse, style=filled, fillcolor="#eef2ff", color="#a5b4fc"];
+    cu1 [label="CU01 Iniciar sesión"]; cu2 [label="CU02 Registrar empleado"]; cu3 [label="CU03 Editar datos personales"];
+    cu4 [label="CU04 Eliminar empleado"]; cu5 [label="CU05 Buscar por documento"]; cu6 [label="CU06 Listar empleados"];
+    cu7 [label="CU07 Consultar cargos y salarios"]; cu8 [label="CU08 Mantener cargos"]; cu9 [label="CU09 Ver panel de inicio"];
+    cu10 [label="CU10 Cerrar sesión"];
+  }
+  admin -> {cu1 cu2 cu3 cu4 cu5 cu6 cu7 cu8 cu9 cu10};
+}

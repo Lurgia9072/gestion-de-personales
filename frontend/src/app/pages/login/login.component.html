@@ -1,0 +1,61 @@
+<div class="page">
+  <section class="brand">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="brand-inner">
+      <app-logo [size]="84" [animated]="true"/>
+      <h1>Gestión de Personales</h1>
+      <p>Administra empleados, cargos y salarios de tu organización desde un solo lugar, de forma segura y ordenada.</p>
+      <ul>
+        <li><app-icon name="userCheck" [size]="18"/> Registro y edición de datos personales</li>
+        <li><app-icon name="idCard" [size]="18"/> Búsqueda inmediata por documento</li>
+        <li><app-icon name="wallet" [size]="18"/> Consulta de cargos y rangos salariales</li>
+      </ul>
+    </div>
+    <footer class="brand-foot">Desarrollo de Aplicaciones Web I · Grupo 5</footer>
+  </section>
+
+  <section class="side">
+    <form class="box fade-up" [class.shake]="shake()" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="mobile-logo"><app-logo [size]="52" [animated]="true"/></div>
+      <h2>Iniciar sesión</h2>
+      <p class="sub">Ingresa con tu correo institucional y contraseña.</p>
+
+      <div class="field">
+        <label for="correo">Correo electrónico</label>
+        <div class="input-ic">
+          <app-icon name="mail" [size]="17"/>
+          <input id="correo" class="input" [class.invalid]="invalid('correo')" type="email"
+                 formControlName="correo" placeholder="nombre@correo.com" autocomplete="username">
+        </div>
+        @if (invalid('correo')) {
+          <span class="err">{{ form.controls.correo.errors?.['required'] ? 'El correo es obligatorio' : 'Formato de correo no válido' }}</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="password">Contraseña</label>
+        <div class="input-ic">
+          <app-icon name="lock" [size]="17"/>
+          <input id="password" class="input" [class.invalid]="invalid('password')" [type]="showPass() ? 'text' : 'password'"
+                 formControlName="password" placeholder="••••••" autocomplete="current-password">
+          <button type="button" class="eye" (click)="showPass.set(!showPass())" [attr.aria-label]="showPass() ? 'Ocultar' : 'Mostrar'">
+            <app-icon [name]="showPass() ? 'eyeOff' : 'eye'" [size]="17"/>
+          </button>
+        </div>
+        @if (invalid('password')) {
+          <span class="err">{{ form.controls.password.errors?.['required'] ? 'La contraseña es obligatoria' : 'Mínimo 3 caracteres' }}</span>
+        }
+      </div>
+
+      <button class="btn btn-primary submit" type="submit" [disabled]="sending()">
+        @if (sending()) { <span class="spin"></span> Validando... }
+        @else { Ingresar <app-icon name="arrowRight" [size]="17"/> }
+      </button>
+
+      <div class="uni">
+        <img src="cibertec.png" alt="CIBERTEC">
+        <span>Instituto de Educación Superior CIBERTEC</span>
+      </div>
+    </form>
+  </section>
+</div>

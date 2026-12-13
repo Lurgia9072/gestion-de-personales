@@ -1,0 +1,14 @@
+digraph S {
+  rankdir=TB; graph [fontname="Helvetica", pad=0.3, nodesep=0.3, ranksep=0.45];
+  node [fontname="Helvetica", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef2ff", color="#a5b4fc"];
+  edge [fontname="Helvetica", fontsize=9, color="#64748b"];
+  a [label="1. Usuario ingresa\ncorreo y contraseña"];
+  b [label="2. Angular valida\nformulario (warning\nsi está incompleto)"];
+  c [label="3. POST /api/auth/login\n(JSON)"];
+  d [label="4. @Valid LoginRequest\n(400 si es inválido)", fillcolor="#e0f2fe", color="#7dd3fc"];
+  e [label="5. Buscar usuario por\ncorreo en MySQL", fillcolor="#e0f2fe", color="#7dd3fc"];
+  f [label="6. BCrypt.matches()\n(401 si no coincide)", fillcolor="#e0f2fe", color="#7dd3fc"];
+  g [label="7. Generar JWT\n(expira en 8 h)", fillcolor="#e0f2fe", color="#7dd3fc"];
+  h [label="8. Guardar sesión,\nmensaje de bienvenida\ny redirigir al panel", fillcolor="#dcfce7", color="#86efac"];
+  a->b->c->d; d->e [constraint=false]; e->f->g->h; {rank=same a e} {rank=same b f} {rank=same c g} {rank=same d h}
+}

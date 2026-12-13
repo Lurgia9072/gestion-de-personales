@@ -1,0 +1,26 @@
+digraph C {
+  rankdir=TB; graph [fontname="Helvetica", pad=0.3, nodesep=0.35, ranksep=0.55];
+  node [shape=record, fontname="Helvetica", fontsize=10, style=filled, fillcolor="#f8fafc", color="#94a3b8"];
+  edge [fontname="Helvetica", fontsize=9, color="#64748b"];
+  AuthController [label="{«RestController»\nAuthController|+ login(LoginRequest): LoginResponse\l+ me(): Map\l}", fillcolor="#e0f2fe"];
+  EmpleadoController [label="{«RestController»\nEmpleadoController|+ listar(documento)\l+ obtener(id)\l+ buscarPorDocumento(n)\l+ registrar(dto) POST\l+ actualizar(id,dto) PUT\l+ eliminar(id) DELETE\l}", fillcolor="#e0f2fe"];
+  CargoController [label="{«RestController»\nCargoController|+ listar() GET\l+ registrar() POST\l+ actualizar() PUT\l+ eliminar() DELETE\l}", fillcolor="#e0f2fe"];
+  AuthService [label="{«Service»\nAuthServiceImpl|- passwordEncoder: BCrypt\l- jwtService\l|+ login(req)\l}", fillcolor="#eef2ff"];
+  EmpleadoService [label="{«Service»\nEmpleadoServiceImpl|+ registrar / actualizar\l+ eliminar / listar\l+ buscarPorDocumento\l- validar rango salarial\l}", fillcolor="#eef2ff"];
+  CargoService [label="{«Service»\nCargoServiceImpl|+ listar (con resumen)\l+ registrar / actualizar\l+ eliminar (si no tiene empleados)\l}", fillcolor="#eef2ff"];
+  UsuarioRepository [label="{«JpaRepository»\nUsuarioRepository|findByCorreoIgnoreCase()\l}", fillcolor="#fef3c7"];
+  EmpleadoRepository [label="{«JpaRepository»\nEmpleadoRepository|findByNumeroDocumento()\lexistsByNumeroDocumento()\lcountByCargoId()\lsumarPlanillaActiva()\l}", fillcolor="#fef3c7"];
+  CargoRepository [label="{«JpaRepository»\nCargoRepository|findAllByOrderByNombreAsc()\lexistsByNombreIgnoreCase()\l}", fillcolor="#fef3c7"];
+  Usuario [label="{«Entity»\nUsuario|id, correo, password\lnombre, rol, activo\l}", fillcolor="#dcfce7"];
+  Empleado [label="{«Entity»\nEmpleado|id, tipoDocumento, numeroDocumento\lnombres, apellidos, correo, telefono\ldireccion, fechaNacimiento, fechaIngreso\lsalario, estado\l}", fillcolor="#dcfce7"];
+  Cargo [label="{«Entity»\nCargo|id, nombre, area, descripcion\lsalarioMinimo, salarioMaximo\l}", fillcolor="#dcfce7"];
+  JwtService [label="{«Service»\nJwtService|+ generarToken()\l+ validarYObtenerCorreo()\l}", fillcolor="#fce7f3"];
+  JwtAuthFilter [label="{«Filter»\nJwtAuthFilter|+ doFilterInternal()\l}", fillcolor="#fce7f3"];
+  AuthController -> AuthService; EmpleadoController -> EmpleadoService; CargoController -> CargoService;
+  AuthService -> UsuarioRepository; AuthService -> JwtService;
+  EmpleadoService -> EmpleadoRepository; EmpleadoService -> CargoRepository;
+  CargoService -> CargoRepository; CargoService -> EmpleadoRepository;
+  JwtAuthFilter -> JwtService; JwtAuthFilter -> UsuarioRepository;
+  UsuarioRepository -> Usuario [style=dashed]; EmpleadoRepository -> Empleado [style=dashed]; CargoRepository -> Cargo [style=dashed];
+  Empleado -> Cargo [label="N..1", arrowhead=vee];
+}

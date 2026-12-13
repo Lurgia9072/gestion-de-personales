@@ -1,0 +1,73 @@
+<div class="page-head fade-up">
+  <div>
+    <h1>Empleados</h1>
+    <p>Registra, edita, elimina y busca empleados por número de documento.</p>
+  </div>
+  <button class="btn btn-primary" (click)="nuevo()"><app-icon name="plus" [size]="17"/> Nuevo empleado</button>
+</div>
+
+<div class="card fade-up" style="animation-delay:.08s">
+  <div class="toolbar">
+    <form class="search" (ngSubmit)="buscar()">
+      <app-icon name="search" [size]="17"/>
+      <input class="input" name="documento" [(ngModel)]="documento" maxlength="12"
+             placeholder="Buscar por N° de documento (DNI, CE o pasaporte)">
+      <button class="btn btn-primary" type="submit">Buscar</button>
+      @if (filtroActivo()) {
+        <button class="btn btn-ghost" type="button" (click)="limpiar()"><app-icon name="refresh" [size]="16"/> Limpiar</button>
+      }
+    </form>
+    <span class="count">{{ total() }} registro(s)
+      @if (filtroActivo()) { · filtro: <b>{{ filtroActivo() }}</b> }
+    </span>
+  </div>
+
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Documento</th>
+          <th>Empleado</th>
+          <th>Cargo</th>
+          <th class="r">Salario</th>
+          <th>Ingreso</th>
+          <th>Estado</th>
+          <th class="r">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (e of empleados(); track e.id; let i = $index) {
+          <tr class="row-enter" [class.row-leave]="leavingId() === e.id" [class.row-new]="newId() === e.id"
+              [style.animation-delay.ms]="i < 12 ? i * 35 : 0">
+            <td><span class="doc-type">{{ e.tipoDocumento }}</span> <span class="mono">{{ e.numeroDocumento }}</span></td>
+            <td>
+              <div class="person">
+                <div class="av">{{ initials(e) }}</div>
+                <div><strong>{{ e.nombres }} {{ e.apellidos }}</strong><span>{{ e.correo || 'Sin correo' }}</span></div>
+              </div>
+            </td>
+            <td><span class="chip">{{ e.nombreCargo }}</span></td>
+            <td class="r mono">{{ e.salario | currency:'PEN':'S/':'1.2-2' }}</td>
+            <td>{{ e.fechaIngreso | date:'dd/MM/yyyy' }}</td>
+            <td><span class="badge" [class.ok]="e.estado === 'ACTIVO'" [class.off]="e.estado !== 'ACTIVO'">{{ e.estado === 'ACTIVO' ? 'Activo' : 'Inactivo' }}</span></td>
+            <td class="r actions">
+              <button class="icon-btn" title="Editar" (click)="editar(e)"><app-icon name="edit" [size]="17"/></button>
+              <button class="icon-btn danger" title="Eliminar" (click)="eliminar(e)"><app-icon name="trash" [size]="17"/></button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="7">
+            <div class="empty">
+              <app-icon name="users" [size]="40"/>
+              <p>{{ filtroActivo() ? 'No se encontraron empleados con ese documento.' : 'Aún no hay empleados registrados.' }}</p>
+            </div>
+          </td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+@if (formOpen()) {
+  <app-empleado-form [empleado]="editing()" [cargos]="cargos()" (saved)="onSaved($event)" (closed)="formOpen.set(false)"/>
+}

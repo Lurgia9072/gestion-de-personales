@@ -1,0 +1,22 @@
+digraph G {
+  rankdir=TB; graph [fontname="Helvetica", pad=0.3, nodesep=0.5, ranksep=0.45, bgcolor="white"];
+  node [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", color="#c7d2fe", fillcolor="#eef2ff", width=3.2];
+  edge [fontname="Helvetica", fontsize=10, color="#64748b"];
+  hf [label="FRONTEND · Angular 19 (puerto 4200)", shape=plaintext, style="", fontcolor="#4338ca", fontsize=12];
+  hb [label="BACKEND · Spring Boot 3 (puerto 8080)", shape=plaintext, style="", fontcolor="#0369a1", fontsize=12];
+  comp [label="Componentes\nLogin · Inicio · Empleados · Cargos"];
+  svc [label="Servicios\nAuth · Empleado · Cargo\nToast · Loading · Confirm"];
+  int [label="Interceptor HTTP + Guards\n(JWT e indicador de carga)"];
+  user [label="Usuario (navegador)", shape=ellipse, fillcolor="#f1f5f9", color="#cbd5e1"];
+  sec [label="Spring Security\nJwtAuthFilter · CORS · BCrypt", fillcolor="#e0f2fe", color="#7dd3fc"];
+  ctl [label="Controladores REST (Spring MVC)\nAuth · Empleado · Cargo", fillcolor="#e0f2fe", color="#7dd3fc"];
+  srv [label="Servicios de negocio\nDTOs + Bean Validation", fillcolor="#e0f2fe", color="#7dd3fc"];
+  rep [label="Repositorios Spring Data JPA\nEntidades (Lombok)", fillcolor="#e0f2fe", color="#7dd3fc"];
+  db [label="MySQL 8 · bd_gestion_personales\nusuario · cargo · empleado", shape=cylinder, fillcolor="#dcfce7", color="#86efac"];
+  {rank=same hf hb} {rank=same comp sec} {rank=same svc ctl} {rank=same int srv} {rank=same user rep}
+  hf -> comp [style=invis]; hb -> sec [style=invis];
+  comp -> svc -> int; sec -> ctl -> srv -> rep; rep -> db [label=" JDBC"];
+  int -> sec [label="JSON · GET / POST / PUT / DELETE\nAuthorization: Bearer <JWT>", constraint=false, color="#4f46e5", fontcolor="#4338ca", penwidth=1.6];
+  int -> user [style=invis];
+  user -> comp [label=" HTTP", constraint=false];
+}
